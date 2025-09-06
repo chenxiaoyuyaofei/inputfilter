@@ -1,0 +1,71 @@
+{
+  "name": "@chenxiaoyuyaofei/inputfilter",
+  "version": "1.1.0",
+  "description": "一个用于输入过滤的轻量工具包,防止富文本输入攻击和XSS攻击,支持配置http请求过滤，支持配置vue组件使用，支持配置表单过滤，及全局支持全局过滤。",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./core": {
+      "import": "./dist/esm/inputFilter.js",
+      "require": "./dist/cjs/inputFilter.js"
+    },
+    "./init": {
+      "import": "./dist/esm/inputFilterInit.js",
+      "require": "./dist/cjs/inputFilterInit.js"
+    },
+    "./directive": {
+      "import": "./dist/esm/inputFilterDirective.js",
+      "require": "./dist/cjs/inputFilterDirective.js"
+    },
+    "./mixin": {
+      "import": "./dist/esm/inputFilterMixin.js",
+      "require": "./dist/cjs/inputFilterMixin.js"
+    },
+    "./interceptor": {
+      "import": "./dist/esm/inputFilterInterceptor.js",
+      "require": "./dist/cjs/inputFilterInterceptor.js"
+    },
+    "./http-interceptor": {
+      "import": "./dist/esm/inputFilterHttpInterceptor.js",
+      "require": "./dist/cjs/inputFilterHttpInterceptor.js"
+    }
+  },
+  "files": [
+    "dist/**",
+    "README.md",
+    "README_InputFilter.md",
+    "全局输入过滤功能总结.md",
+    "历史功能输入过滤集成指南.md",
+    "输入过滤功能说明.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "clean": "rimraf dist",
+    "build:esm": "babel . --out-dir dist/esm --extensions .js --presets @babel/preset-env --ignore \"dist/**,node_modules/**,*.md,*.tgz,package.json\"",
+    "build:cjs": "babel . --out-dir dist/cjs --extensions .js --plugins @babel/plugin-transform-modules-commonjs --presets @babel/preset-env --ignore \"dist/**,node_modules/**,*.md,*.tgz,package.json\"",
+    "build": "npm run clean && npm run build:esm && npm run build:cjs",
+    "test": "echo \"No tests yet\"",
+    "pack": "npm run build && npm pack",
+    "release": "npm run build && npm publish --access public"
+  },
+  "keywords": [
+    "input",
+    "filter",
+    "sanitize",
+    "validation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@babel/cli": "^7.24.0",
+    "@babel/core": "^7.24.0",
+    "@babel/preset-env": "^7.24.0",
+    "@babel/plugin-transform-modules-commonjs": "^7.24.0",
+    "rimraf": "^5.0.5"
+  }
+}
